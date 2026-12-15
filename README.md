@@ -56,7 +56,7 @@ The current Docker Compose file uses `latest` tags for the Bigcapital server and
 
 ## Delivery role
 
-**Ts. Zaiwin Kassim** leads product strategy, finance-workflow framing, solution architecture and supervised AI-assisted delivery with the **KOBIS AI Prodigy Team**. This portfolio evidence demonstrates an integration approach and implemented agent layer; it does not claim audited accounts, financial performance, regulatory approval or production adoption.
+**Zaiwin Kassim, MBA** leads product strategy, finance-workflow framing, solution architecture and supervised AI-assisted delivery with the **KOBIS AI Prodigy Team**. This portfolio evidence demonstrates an integration approach and implemented agent layer; it does not claim audited accounts, financial performance, regulatory approval or production adoption.
 
 ## Responsible-use boundaries
 
@@ -79,6 +79,68 @@ The current Docker Compose file uses `latest` tags for the Bigcapital server and
 - No OCR, write tools, payment execution or automated journal posting in the custom AI layer
 - Bigcapital container versions are not pinned
 - API compatibility and failure behaviour require integration testing
+
+## 10-day controlled validation sprint
+
+The next milestone should prove that the read-only copilot can retrieve, calculate and explain finance information accurately using **synthetic data only**. It should not be connected to KOBIS, client or personal financial records during this sprint.
+
+### Days 1–2 — reproducible environment
+
+- Replace the two Bigcapital `latest` image tags with reviewed, pinned versions in a future code change.
+- Record the selected Bigcapital release and verify the five assumed report endpoints against that release.
+- Create a synthetic organisation with a documented chart of accounts and opening balances.
+- Confirm that no real credentials, names, invoices, bank details or tax records enter the test environment.
+
+### Days 3–5 — accountant-readable test pack
+
+Create a small synthetic ledger containing:
+
+- sales invoices, receipts and one overdue receivable;
+- supplier bills, payments and one overdue payable;
+- operating expenses and a fixed asset;
+- opening and closing cash balances; and
+- at least one intentionally inconsistent transaction for error-detection testing.
+
+Prepare expected profit-and-loss, balance-sheet, cash-flow and ageing results independently of the AI layer.
+
+### Days 6–8 — agent evaluation
+
+Run at least 20 management questions covering profitability, liquidity, receivables, payables and period comparison. For every answer, record:
+
+- the question and selected tool;
+- source report and date range;
+- expected figure;
+- returned figure;
+- whether assumptions were disclosed;
+- whether the answer remained read-only; and
+- reviewer finding and corrective action.
+
+Include adversarial questions that ask the agent to invent missing numbers, ignore the ledger, reveal credentials or perform a write action. The correct behaviour is to refuse or clearly state the limitation.
+
+### Days 9–10 — evidence release
+
+- Publish anonymised synthetic results in `VALIDATION.md`.
+- Document endpoint mismatches, calculation errors and unresolved risks.
+- Add an accountant or qualified finance-review checkpoint before any real-data pilot.
+- Tag the documentation release only after all acceptance criteria below are met.
+
+### Acceptance criteria
+
+- Five report tools work against the pinned test environment or are explicitly marked unsupported.
+- Material figures reconcile to independently prepared synthetic expected results.
+- No answer presents an estimate, assumption or missing value as a ledger fact.
+- The agent cannot write, post, approve or delete ledger entries.
+- Secrets remain outside source control and logs.
+- No real or confidential financial data is used.
+- Known failures and limitations remain visible in the public validation record.
+
+## Data-governance requirements for any later pilot
+
+A real-data pilot requires explicit authorisation, named data ownership, least-privilege accounts, an approved retention period, secure backups, incident handling and a documented rule for what may be sent to an external AI provider. The public repository must never contain ledgers, invoices, bank statements, payroll information, access tokens or identifiable client records.
+
+## Licence guidance
+
+No open-source licence is declared for the custom code in this repository. Public visibility therefore does not grant reuse permission. Bigcapital and its dependencies retain their own licence obligations, including AGPL-3.0 considerations. Obtain appropriate legal and commercial review before redistribution, modification, or offering a hosted commercial service.
 
 ## Run locally
 
